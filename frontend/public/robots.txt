@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin-login
+Disallow: /admin-dashboard
+Disallow: /staff-login
+Disallow: /staff-dashboard
+
+Sitemap: https://gvs-ngo-website.vercel.app/sitemap.xml

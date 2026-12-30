@@ -1,3 +1,4 @@
+const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
 // Importing logoutUser
@@ -5,12 +6,12 @@ const { registerUser, authUser, logoutUser } = require('../controllers/authContr
 const User = require('../models/User');
 const nodemailer = require('nodemailer'); 
 
-router.post('/register', registerUser);
+router.post('/register', protect, admin, registerUser);
 router.post('/login', authUser);
 router.post('/logout', logoutUser); // clears the lock on logout
 
 // Change Password API 
-router.put('/change-password', async (req, res) => {
+router.put('/change-password', protect, admin, async (req, res) => {
   try {
     const { email, oldPassword, newPassword } = req.body;
     const user = await User.findOne({ email });

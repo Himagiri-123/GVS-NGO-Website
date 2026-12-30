@@ -1,7 +1,7 @@
+const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
 const TeamMember = require('../models/TeamMember');
-const { protect } = require('../middlewares/authMiddleware');
 
 // Public: only visible members, for the About page
 router.get('/', async (req, res) => {
@@ -23,7 +23,7 @@ router.get('/all', protect, async (req, res) => {
   }
 });
 
-router.post('/', protect, async (req, res) => {
+router.post('/', protect, admin, async (req, res) => {
   try {
     const member = await TeamMember.create(req.body);
     res.status(201).json(member);
@@ -32,7 +32,7 @@ router.post('/', protect, async (req, res) => {
   }
 });
 
-router.put('/:id', protect, async (req, res) => {
+router.put('/:id', protect, admin, async (req, res) => {
   try {
     const member = await TeamMember.findByIdAndUpdate(req.params.id, req.body, { new: true });
     res.status(200).json(member);
@@ -41,7 +41,7 @@ router.put('/:id', protect, async (req, res) => {
   }
 });
 
-router.delete('/:id', protect, async (req, res) => {
+router.delete('/:id', protect, admin, async (req, res) => {
   try {
     await TeamMember.findByIdAndDelete(req.params.id);
     res.status(200).json({ message: 'Team member deleted' });

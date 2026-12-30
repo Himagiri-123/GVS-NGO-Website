@@ -1,3 +1,4 @@
+const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
 const Volunteer = require('../models/Volunteer');
@@ -15,7 +16,7 @@ router.post('/', formSubmitLimiter(), async (req, res) => {
 });
 
 // Get all applications (for admin panel)
-router.get('/', async (req, res) => {
+router.get('/', protect, admin, async (req, res) => {
   try {
     const volunteers = await Volunteer.find().sort({ createdAt: -1 });
     res.status(200).json(volunteers);
@@ -25,7 +26,7 @@ router.get('/', async (req, res) => {
 });
 
 // Delete an application (admin only)
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', protect, admin, async (req, res) => {
   try {
     await Volunteer.findByIdAndDelete(req.params.id);
     res.status(200).json({ message: 'Application deleted' });

@@ -1,0 +1,10 @@
+/* GVS global theme: loaded after all component styles */
+body, button, input, select, textarea { font-family: 'Poppins', sans-serif !important; }
+.navbar .login-btn, .login-btn { background: #fff !important; color: #1b5e20 !important; border-color: #fff !important; box-shadow: none; }
+.kalam-apply-glass-btn, .kalam-apply-glass-btn:hover { background: #1b5e20; color: #fff; border-color: #1b5e20; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #15803d; outline-offset: 1px; }
+.nav-right a:not(.login-btn):hover { color: #ffd600; }
+@media (max-width: 768px) {
+  table { display: block; width: 100%; overflow-x: auto; white-space: nowrap; }
+  input, select, textarea { max-width: 100%; }
+}

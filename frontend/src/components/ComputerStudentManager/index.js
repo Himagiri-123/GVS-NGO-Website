@@ -1,3 +1,4 @@
+import { confirmDelete } from '../../utils/alert';
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import './index.css';
@@ -102,7 +103,7 @@ const ComputerStudentManager = () => {
   };
 
   const handleDelete = async (id) => {
-    if(window.confirm("Are you sure you want to delete this student?")) {
+    if(await confirmDelete("Are you sure you want to delete this student?")) {
       try {
         const infoStr = localStorage.getItem('userInfo');
         const token = infoStr ? JSON.parse(infoStr).token : '';

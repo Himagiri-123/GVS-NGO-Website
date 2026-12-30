@@ -1,3 +1,4 @@
+const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
 const News = require('../models/News');
@@ -11,7 +12,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.post('/', async (req, res) => {
+router.post('/', protect, admin, async (req, res) => {
   try {
     // Now also receiving and saving the link along with the text
     const newNews = new News({ 
@@ -25,7 +26,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', protect, admin, async (req, res) => {
   try {
     await News.findByIdAndDelete(req.params.id);
     res.status(200).json({ message: 'News item deleted' });

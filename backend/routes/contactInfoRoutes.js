@@ -1,7 +1,7 @@
+const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
 const ContactInfo = require('../models/ContactInfo');
-const { protect } = require('../middlewares/authMiddleware');
 
 const DEFAULT_CONTACT_INFO = {
   orgName: 'Grameena Vikas Sangham',
@@ -33,7 +33,7 @@ router.get('/', async (req, res) => {
 });
 
 // Admin: update contact info
-router.put('/', protect, async (req, res) => {
+router.put('/', protect, admin, async (req, res) => {
   try {
     let info = await ContactInfo.findOne();
     if (info) {

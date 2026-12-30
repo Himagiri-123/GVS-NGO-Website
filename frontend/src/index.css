@@ -3,7 +3,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', Arial, sans-serif;
+  font-family: inherit;
 }
 
 body {
@@ -16,7 +16,7 @@ body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', Arial, sans-serif;
+  font-family: inherit;
 }
 
 /* స్మూత్ స్క్రోలింగ్ కోసం ఇది యాడ్ చేశాం */

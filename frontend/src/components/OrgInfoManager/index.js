@@ -1,3 +1,4 @@
+import { confirmDelete } from '../../utils/alert';
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import API_URL from '../../config/api';
@@ -115,7 +116,7 @@ const TeamMembersSection = () => {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Delete this team member?')) return;
+    if (!await confirmDelete('Delete this team member?')) return;
     try {
       await fetch(`${API_URL}/api/team/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${getToken()}` } });
       fetchMembers();

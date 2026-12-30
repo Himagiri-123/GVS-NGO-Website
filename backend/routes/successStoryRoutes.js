@@ -1,3 +1,4 @@
+const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
 const SuccessStory = require('../models/SuccessStory');
@@ -13,7 +14,7 @@ router.get('/', async (req, res) => {
 });
 
 // Add a new success story (Admin only)
-router.post('/', async (req, res) => {
+router.post('/', protect, admin, async (req, res) => {
   try {
     const newStory = new SuccessStory(req.body);
     const savedStory = await newStory.save();
@@ -24,7 +25,7 @@ router.post('/', async (req, res) => {
 });
 
 // Delete a success story (Admin only)
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', protect, admin, async (req, res) => {
   try {
     await SuccessStory.findByIdAndDelete(req.params.id);
     res.status(200).json({ message: 'Success story deleted successfully' });

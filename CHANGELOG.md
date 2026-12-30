@@ -1,0 +1,23 @@
+# Changelog
+- Added: /CHANGELOG.md
+- Modified: backend/middlewares/authMiddleware.js
+- Modified: backend/routes/accountRoutes.js
+- Modified: backend/routes/authRoutes.js
+- Modified: backend/routes/bankDetailRoutes.js
+- Modified: backend/routes/chikkiStockRoutes.js
+- Modified: backend/routes/contactInfoRoutes.js
+- Modified: backend/routes/mainOfficeStockRoutes.js
+- Modified: backend/routes/newsRoutes.js
+- Modified: backend/routes/reportRoutes.js
+- Modified: backend/routes/successStoryRoutes.js
+- Modified: backend/routes/teamMemberRoutes.js
+- Modified: backend/routes/volunteerRoutes.js
+- Modified: frontend/public/index.html
+- Modified: frontend/src/components/ComputerStudentManager/index.js
+- Modified: frontend/src/components/Navbar/index.js
+- Modified: frontend/src/components/OrgInfoManager/index.js
+- Modified: frontend/src/components/ReportsManager/index.js
+- Modified: frontend/src/index.css
+- Modified: frontend/src/index.js
+- Added: frontend/src/theme.css
+- Added: frontend/src/utils

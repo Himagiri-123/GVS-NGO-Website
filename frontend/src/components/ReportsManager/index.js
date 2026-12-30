@@ -1,3 +1,4 @@
+import { confirmDelete } from '../../utils/alert';
 import React, { useState, useEffect, useMemo } from 'react';
 import Swal from 'sweetalert2'; 
 import './index.css';
@@ -207,8 +208,8 @@ const ReportsManager = () => {
   const addBatchRow = () => { 
     setComputerBatches([{ status: 'active', col1: '', col2: '', col3: '', col4: '', col5: '', col6: '' }, ...computerBatches]); 
   };
-  const deleteBatchRow = (rIndex) => { 
-    const result = window.confirm("Are you sure you want to delete this batch row?");
+  const deleteBatchRow = async (rIndex) => { 
+    const result = await confirmDelete("Are you sure you want to delete this batch row?");
     if(result) {
        setComputerBatches(computerBatches.filter((_, i) => i !== rIndex)); 
     }

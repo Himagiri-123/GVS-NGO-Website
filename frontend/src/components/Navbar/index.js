@@ -16,7 +16,7 @@ const Navbar = () => {
 
   return (
     <nav className="navbar">
-      <a href="#home" className="nav-left">
+      <a href="/#home" className="nav-left">
         <img src="/images/logo.png" alt="GVS Logo" className="nav-logo" />
         <span className="nav-title" id="nav-brand">Grameena Vikas Sangham</span>
       </a>
@@ -26,11 +26,11 @@ const Navbar = () => {
       </div>
 
       <div className={isMobileMenuOpen ? "nav-right active" : "nav-right"}>
-        <a href="#home" onClick={toggleMenu}>Home</a>
-        <a href="#about" onClick={toggleMenu}>About</a>
-        <a href="#initiatives" onClick={toggleMenu}>Initiatives</a>
-        <a href="#donate" onClick={toggleMenu}>Donate</a>
-        <a href="#contact" onClick={toggleMenu}>Contact</a>
+        <a href="/#home" onClick={toggleMenu}>Home</a>
+        <a href="/#about" onClick={toggleMenu}>About</a>
+        <a href="/#initiatives" onClick={toggleMenu}>Initiatives</a>
+        <a href="/#donate" onClick={toggleMenu}>Donate</a>
+        <a href="/#contact" onClick={toggleMenu}>Contact</a>
         
         <div id="google_translate_element" className="translate-btn-container"></div>
         

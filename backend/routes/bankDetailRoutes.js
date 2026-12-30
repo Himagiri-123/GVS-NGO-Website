@@ -1,3 +1,4 @@
+const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
 const BankDetail = require('../models/BankDetail');
@@ -13,7 +14,7 @@ router.get('/', async (req, res) => {
 });
 
 // Update or create bank details (Admin only)
-router.post('/', async (req, res) => {
+router.post('/', protect, admin, async (req, res) => {
   try {
     let details = await BankDetail.findOne();
     if (details) {

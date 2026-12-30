@@ -18,7 +18,7 @@ const generateNextId = async (field, prefix, numDigits) => {
 
 const getStaff = async (req, res) => {
   try {
-    const staff = await Staff.find().sort({ createdAt: -1 }); 
+    const staff = await Staff.find().select("-password -currentSessionToken").sort({ createdAt: -1 }); 
     res.json(staff);
   } catch (error) {
     res.status(500).json({ message: "Server error", error: error.message });
@@ -36,7 +36,7 @@ const addStaff = async (req, res) => {
     }
 
     const staff = await Staff.create(req.body);
-    res.status(201).json({ message: "New staff member added successfully!", staff });
+    res.status(201).json({ message: "New staff member added successfully!", staff: { ...staff.toObject(), password: undefined } });
   } catch (error) {
     res.status(400).json({ message: "An error occurred. Please try again.", error: error.message });
   }
@@ -66,7 +66,7 @@ const updateStaff = async (req, res) => {
     }
 
     const updatedStaff = await Staff.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    res.json({ message: "Staff details updated successfully!", staff: updatedStaff });
+    res.json({ message: "Staff details updated successfully!", staff: updatedStaff && { ...updatedStaff.toObject(), password: undefined } });
   } catch (error) {
     res.status(500).json({ message: "Update failed", error: error.message });
   }
@@ -75,7 +75,11 @@ const updateStaff = async (req, res) => {
 // Public: anyone can verify a staff experience certificate by name + father's name
 const verifyExperienceCertificate = async (req, res) => {
   try {
-    const { name, fatherName, category } = req.body;
+    const esc = (v) => String(v || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const name = esc(req.body.name);
+    const fatherName = esc(req.body.fatherName);
+    const category = req.body.category ? String(req.body.category) : undefined;
+    if (!name || !fatherName) return res.status(400).json({ message: "Name and father's name are required." });
     const baseQuery = {
       name: new RegExp(`^${name}$`, 'i'),
       fatherName: new RegExp(`^${fatherName}$`, 'i'),
@@ -107,7 +111,8 @@ const verifyExperienceCertificate = async (req, res) => {
       return res.status(404).json({ message: `No experience certificate found for ${name} as a ${category}.` });
     }
 
-    res.status(200).json(staff);
+    const { password, phone, currentSessionToken, ...safe } = staff.toObject();
+    res.status(200).json(safe);
   } catch (error) {
     res.status(500).json({ message: "Server error", error: error.message });
   }
@@ -138,7 +143,17 @@ const staffLogin = async (req, res) => {
     // when they need proof of their past experience the most.
     const query = purpose === 'certificate' ? { phone } : { phone, status: 'active' };
     const staffList = await Staff.find(query);
-    let matches = staffList.filter(s => s.password === password);
+    // Older records hold plain text; they are hashed on first successful login
+    const bcrypt = require('bcryptjs');
+    let matches = [];
+    for (const s of staffList) {
+      const stored = s.password || '';
+      const isHash = /^\$2[aby]\$/.test(stored);
+      if (isHash ? await bcrypt.compare(String(password || ''), stored) : stored === password) {
+        if (!isHash) await Staff.updateOne({ _id: s._id }, { password: await bcrypt.hash(stored, 10) });
+        matches.push(s);
+      }
+    }
 
     // Same person can have more than one staff record (different roles, same
     // phone/password) — if a category was specified, prefer that exact record.
@@ -151,7 +166,14 @@ const staffLogin = async (req, res) => {
 
     if (staff) {
       // Staff login token, expires in 1 hour (no single-device lock, timer handles session expiry)
-      const token = jwt.sign({ id: staff._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+      // Newest dashboard login wins. A certificate login leaves that session alone.
+      const claims = { id: staff._id };
+      if (purpose === 'certificate') claims.purpose = 'certificate';
+      else {
+        claims.sid = require('crypto').randomUUID();
+        await Staff.updateOne({ _id: staff._id }, { currentSessionToken: claims.sid });
+      }
+      const token = jwt.sign(claims, process.env.JWT_SECRET, { expiresIn: '1h' });
 
       res.json({ 
         _id: staff._id, 
@@ -172,7 +194,7 @@ const staffLogin = async (req, res) => {
 
 // Function to clear the staff session lock on logout
 const logoutStaff = async (req, res) => {
-  const { id } = req.body;
+  const id = req.user._id;
   try {
     const staff = await Staff.findById(id);
     if (staff) {

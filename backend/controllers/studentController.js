@@ -100,7 +100,9 @@ const updateStudent = async (req, res) => {
 // Public certificate verification endpoint (no auth required)
 const verifyCertificate = async (req, res) => {
   try {
-    const { searchKey, batchNumber } = req.body; // searchKey: certificate serial number or phone number
+    const searchKey = String(req.body.searchKey || '').trim();
+    const batchNumber = String(req.body.batchNumber || '').trim();
+    if (!searchKey) return res.status(400).json({ message: "Phone or certificate number is required." }); // searchKey: certificate serial number or phone number
     const query = {
       category: 'Computer',
       $or: [

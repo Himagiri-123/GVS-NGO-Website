@@ -15,7 +15,7 @@ const CertificateVerify = () => {
   useEffect(() => {
     const fetchStudent = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/students/verify-qr/${encodeURIComponent(certId)}`);
+        const res = await fetch(`${API_URL}/api/students/certificate/${encodeURIComponent(certId)}`);
         if (res.ok) {
           const data = await res.json();
           setStudent(data);

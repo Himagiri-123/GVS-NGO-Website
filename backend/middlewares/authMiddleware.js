@@ -36,6 +36,14 @@ const protect = async (req, res, next) => {
         }
       }
 
+      if (decoded.purpose === 'certificate' && !req.originalUrl.includes('/my-certificate')) {
+        return res.status(401).json({ message: "Please login to your dashboard." });
+      }
+      const active = currentUser.currentSessionToken;
+      if (decoded.purpose !== 'certificate' && (decoded.sid || active) && decoded.sid !== active) {
+        return res.status(401).json({ message: "This session has ended. Please login again." });
+      }
+
       req.user = currentUser;
       next(); 
     } catch (error) {

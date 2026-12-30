@@ -36,7 +36,7 @@ const Initiatives = () => {
       <div className="others-link-container">
         {/* Made the Others link go to the same dynamic page */}
         <Link to="/initiative/others" className="others-text-link">
-          Others <i className="fas fa-arrow-right"></i>
+          View All Initiatives <i className="fas fa-arrow-right"></i>
         </Link>
       </div>
       

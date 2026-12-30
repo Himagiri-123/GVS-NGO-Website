@@ -15,6 +15,8 @@ import OurLeadership from './pages/OurLeadership';
 import ExperienceCertificate from './pages/ExperienceCertificate';
 import StaffLogin from './pages/StaffLogin';
 import StaffDashboard from './pages/StaffDashboard';
+import CertificateVerify from './pages/CertificateVerify';
+import BackHeader from './components/BackHeader';
 import NotFound from './pages/NotFound';
 
 // Importing the newly created policy pages here
@@ -39,6 +41,7 @@ function App() {
   return (
     <Router>
       <div className="main-content">
+        <BackHeader />
         <Routes>
           {/* Public routes (anyone can view) */}
           <Route path="/" element={<Home />} />
@@ -49,6 +52,7 @@ function App() {
           <Route path="/apply-kalam-dreams" element={<KalamDreamsApply />} />
           <Route path="/our-team" element={<OurTeam />} />
           <Route path="/our-leadership" element={<OurLeadership />} />
+          <Route path="/verify/:certId" element={<CertificateVerify />} />
           <Route path="/experience-certificate" element={<ExperienceCertificate />} />
           
           {/* Policy page links (anyone can read) */}

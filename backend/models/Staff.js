@@ -32,4 +32,20 @@ const staffSchema = new mongoose.Schema({
   showPhotoOnCert: { type: Boolean, default: true } // lets the staff/admin hide the photo on the certificate if they prefer
 }, { timestamps: true });
 
+const hashed = (v) => /^\$2[aby]\$/.test(v);
+const hash = async (v) => require('bcryptjs').hash(String(v), 10);
+
+staffSchema.pre('save', async function () {
+  if (this.password && (this.isNew || this.isModified('password')) && !hashed(this.password)) {
+    this.password = await hash(this.password);
+  }
+});
+
+staffSchema.pre('findOneAndUpdate', async function () {
+  const update = this.getUpdate();
+  const target = update.$set || update;
+  if (target.password) target.password = await hash(target.password);
+  else delete target.password;
+});
+
 module.exports = mongoose.model('Staff', staffSchema);

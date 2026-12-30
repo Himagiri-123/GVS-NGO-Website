@@ -338,11 +338,11 @@ const ExperienceCertificate = () => {
                     Always shown on the certificate itself (the show/hide toggle only affects the public
                     staff cards on pages like GVS Instructors, not the certificate). */}
                 <div className="exp-cert-photo-block">
-                  <img
+                  {myStaff.showPhotoOnCert !== false && <img
                     className="exp-cert-photo"
                     src={myStaff.photoUrl || NO_PHOTO_PLACEHOLDER}
                     alt={myStaff.name}
-                  />
+                  />}
                   <div className="exp-cert-staffid">ID: {myStaff.staffId || 'N/A'}</div>
                 </div>
 

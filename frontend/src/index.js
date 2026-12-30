@@ -1,5 +1,7 @@
 // frontend/src/index.js
 import './utils/http';
+import './utils/ux';
+import './utils/tables';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';

@@ -100,7 +100,12 @@ const SuccessStories = () => {
       <p style={{ textAlign: 'center', color: '#555', marginBottom: '30px' }}>Inspiring journeys of our students from rural villages.</p>
       <div className="title-underline" style={{ margin: '0 auto 40px auto', width: '80px', height: '4px', background: '#d94f00' }}></div>
       
-      <div className="carousel-container">
+      <div className="carousel-container"
+          onTouchStart={(e) => { e.currentTarget.dataset.x = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            const dx = e.changedTouches[0].clientX - Number(e.currentTarget.dataset.x);
+            if (Math.abs(dx) > 50) e.currentTarget.querySelector(`.carousel-control.${dx < 0 ? 'next' : 'prev'}`)?.click();
+          }}>
         
         <button className="carousel-control prev" onClick={prevStory}>
           <i className="fas fa-chevron-left"></i>
@@ -131,6 +136,11 @@ const SuccessStories = () => {
           ))}
         </div>
 
+      </div>
+      <div className="story-dots">
+        {stories.map((_, i) => (
+          <button type="button" key={i} aria-label={`Story ${i + 1}`} className={i === currentIndex ? 'on' : ''} onClick={() => setCurrentIndex(i)} />
+        ))}
       </div>
     </div>
   );

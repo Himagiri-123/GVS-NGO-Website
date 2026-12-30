@@ -82,7 +82,7 @@ const InitiativeDetails = () => {
     if (certParam) {
       const fetchByQr = async () => {
         try {
-          const res = await fetch(`${API_URL}/api/students/certificate/${certParam}`);
+          const res = await fetch(`${API_URL}/api/students/certificate/${encodeURIComponent(certParam)}`);
           if (res.ok) {
             const student = await res.json();
             setVerifiedStudent(student);
@@ -102,7 +102,7 @@ const InitiativeDetails = () => {
   // page with ?cert=<serial-number> so anyone can instantly see it's genuine.
   useEffect(() => {
     if (verifiedStudent?.certificateSerialNo) {
-      const verifyUrl = `${window.location.origin}/initiative/skill-development?cert=${verifiedStudent.certificateSerialNo}`;
+      const verifyUrl = `${window.location.origin}/initiative/skill-development?cert=${encodeURIComponent(verifiedStudent.certificateSerialNo)}`;
       QRCode.toDataURL(verifyUrl, { width: 300, margin: 1 })
         .then(setQrDataUrl)
         .catch(() => setQrDataUrl(''));
@@ -136,8 +136,8 @@ const InitiativeDetails = () => {
 
       if (res.ok) {
         const student = await res.json();
-        if (student.name.toLowerCase().trim() === verifyName.toLowerCase().trim() &&
-            student.fatherName.toLowerCase().trim() === verifyFatherName.toLowerCase().trim()) {
+        const norm = (v) => (v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        if (norm(student.name) === norm(verifyName) && norm(student.fatherName) === norm(verifyFatherName)) {
             setVerifiedStudent(student);
             setQrVerified(false);
             
@@ -239,7 +239,7 @@ const InitiativeDetails = () => {
               <input type="text" placeholder="Father's Name" value={verifyFatherName} onChange={e => setVerifyFatherName(e.target.value)} style={{ padding: '12px', width: '200px', borderRadius: '5px', border: '1px solid #ccc' }} />
               <input type="text" placeholder="Phone No OR Cert. ID" value={verifySearchKey} onChange={e => setVerifySearchKey(e.target.value)} style={{ padding: '12px', width: '200px', borderRadius: '5px', border: '1px solid #ccc' }} title="Ex: GVS-KDC-000001 or 9876543210" />
               <input type="text" placeholder="Batch No. (if joined twice)" value={verifyBatchNumber} onChange={e => setVerifyBatchNumber(e.target.value)} style={{ padding: '12px', width: '200px', borderRadius: '5px', border: '1px solid #ccc' }} title="Optional — only needed if the same student has more than one certificate" />
-              <button onClick={handleVerify} style={{ background: '#d94f00', color: 'white', border: 'none', padding: '12px 25px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>
+              <button data-verify onClick={handleVerify} style={{ background: '#d94f00', color: 'white', border: 'none', padding: '12px 25px', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>
                 Verify Now
               </button>
             </div>

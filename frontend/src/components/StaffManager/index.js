@@ -8,6 +8,8 @@ import optimizeImage from '../../config/optimizeImage';
 
 const StaffManager = () => {
   const [staffList, setStaffList] = useState([]);
+  const [tab, setTab] = useState('All');
+  const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -200,7 +202,7 @@ const StaffManager = () => {
                     checked={formData.showPhotoOnCert}
                     onChange={(e) => setFormData({ ...formData, showPhotoOnCert: e.target.checked })}
                   />
-                  Show this photo on the public staff card (GVS Instructors page etc.)
+                  Show this photo on staff cards and the experience certificate
                 </label>
               )}
             </div>
@@ -340,8 +342,17 @@ const StaffManager = () => {
             <div className="empty-staff">No team members added yet.</div>
           ) : (
             <div className="grouped-staff-container">
-              {categories.map(cat => {
-                const catStaff = staffList.filter(s => s.category === cat);
+              <input type="search" className="staff-search" placeholder="Search by name or village" aria-label="Search staff" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <div className="staff-tabs">
+                {['All', ...categories].map(c => (
+                  <button type="button" key={c} className={tab === c ? 'on' : ''} onClick={() => setTab(c)}>{c}</button>
+                ))}
+              </div>
+              {!staffList.some(s => (tab === 'All' || s.category === tab) && `${s.name} ${s.village || ''}`.toLowerCase().includes(query.trim().toLowerCase())) && (
+                <div className="empty-staff">No matching staff found.</div>
+              )}
+              {categories.filter(c => tab === 'All' || c === tab).map(cat => {
+                const catStaff = staffList.filter(s => s.category === cat && `${s.name} ${s.village || ''}`.toLowerCase().includes(query.trim().toLowerCase()));
                 if (catStaff.length === 0) return null;
 
                 const mandals = [...new Set(catStaff.map(s => s.mandal || 'Other Mandals'))];

@@ -21,3 +21,20 @@
 - Modified: frontend/src/index.js
 - Added: frontend/src/theme.css
 - Added: frontend/src/utils
+
+## Second update
+- backend/controllers/studentController.js, staffController.js
+- backend/routes/authRoutes.js
+- frontend/src/App.js, theme.css, utils/http.js
+- frontend/src/components/BackHeader/index.js (new), Navbar/index.js
+- frontend/src/pages/CertificateVerify/index.js, InitiativeDetails/index.js
+
+## Third update
+- backend: models/Staff.js, controllers/staffController.js, authController.js, middlewares/authMiddleware.js, routes/authRoutes.js, staffRoutes.js, hashStaffPasswords.js (new)
+- frontend/src: utils/http.js, theme.css, pages/ExperienceCertificate/index.js, pages/InitiativeDetails/index.js, components/StaffManager/index.js
+
+## Fourth update
+- frontend/src: components/Loader/Loader.jsx (new), components/Spinner/index.js, utils/ux.js (new), utils/http.js, index.js, theme.css, components/Initiatives/index.js, components/SuccessStories/index.js
+
+## Fifth update
+- frontend/src: utils/ux.js, utils/tables.js (new), index.js, theme.css, components/StaffManager/index.js

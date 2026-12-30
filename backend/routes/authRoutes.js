@@ -1,3 +1,4 @@
+const limiter = require('../middlewares/rateLimiter');
 const { protect, admin } = require('../middlewares/authMiddleware');
 const express = require('express');
 const router = express.Router();
@@ -8,7 +9,7 @@ const nodemailer = require('nodemailer');
 
 router.post('/register', protect, admin, registerUser);
 router.post('/login', authUser);
-router.post('/logout', logoutUser); // clears the lock on logout
+router.post('/logout', protect, logoutUser); // clears the lock on logout
 
 // Change Password API 
 router.put('/change-password', protect, admin, async (req, res) => {
@@ -30,9 +31,9 @@ router.put('/change-password', protect, admin, async (req, res) => {
 });
 
 // Forgot Password - OTP
-router.post('/forgot-password', async (req, res) => {
+router.post('/forgot-password', limiter(), async (req, res) => {
   try {
-    const { email } = req.body;
+    const email = String(req.body.email || '');
     const user = await User.findOne({ email });
     if (!user) return res.status(404).json({ message: "No account exists with this email!" });
 
@@ -63,9 +64,12 @@ router.post('/forgot-password', async (req, res) => {
 });
 
 // Verify OTP & Reset Password
-router.post('/reset-password', async (req, res) => {
+router.post('/reset-password', limiter(), async (req, res) => {
   try {
-    const { email, otp, newPassword } = req.body;
+    const email = String(req.body.email || '');
+    const otp = String(req.body.otp || '');
+    const newPassword = String(req.body.newPassword || '');
+    if (!email || !otp || newPassword.length < 6) return res.status(400).json({ message: "Email, OTP and a password of at least 6 characters are required." });
     const user = await User.findOne({ email, resetPasswordOtp: otp, resetPasswordExpires: { $gt: Date.now() } });
 
     if (!user) return res.status(400).json({ message: "Invalid OTP or it has expired!" });

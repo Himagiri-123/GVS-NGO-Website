@@ -32,7 +32,9 @@ const authUser = async (req, res) => {
   try {
     const user = await User.findOne({ email });
     if (user && (await user.matchPassword(password))) {
-      const token = generateToken(user._id);
+      const sid = require('crypto').randomUUID();
+      await User.updateOne({ _id: user._id }, { currentSessionToken: sid });
+      const token = require('jsonwebtoken').sign({ id: user._id, sid }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
       res.json({
         _id: user._id, name: user.name, email: user.email, role: user.role,
@@ -48,7 +50,7 @@ const authUser = async (req, res) => {
 
 // Function to clear the session lock on logout
 const logoutUser = async (req, res) => {
-  const { email } = req.body;
+  const { email } = req.user;
   try {
     const user = await User.findOne({ email });
     if (user) {

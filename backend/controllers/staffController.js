@@ -18,7 +18,16 @@ const generateNextId = async (field, prefix, numDigits) => {
 
 const getStaff = async (req, res) => {
   try {
-    const staff = await Staff.find().select("-password -currentSessionToken").sort({ createdAt: -1 }); 
+    // Phone and email are only sent to a logged-in admin.
+    let isAdmin = false;
+    try {
+      const token = (req.headers.authorization || '').split(' ')[1];
+      const { id, sid } = jwt.verify(token, process.env.JWT_SECRET);
+      const user = await require('../models/User').findById(id);
+      isAdmin = !!user && user.role === 'admin' && user.currentSessionToken === (sid || null);
+    } catch (e) { /* public visitor */ }
+    const hide = isAdmin ? '-password -currentSessionToken' : '-password -currentSessionToken -phone -email';
+    const staff = await Staff.find().select(hide).sort({ createdAt: -1 });
     res.json(staff);
   } catch (error) {
     res.status(500).json({ message: "Server error", error: error.message });

@@ -38,3 +38,7 @@
 
 ## Fifth update
 - frontend/src: utils/ux.js, utils/tables.js (new), index.js, theme.css, components/StaffManager/index.js
+
+## Sixth update
+- frontend/src: theme.css, components/BackHeader/index.js, pages/AdminLogin/index.js, pages/AdminDashboard/index.js
+- backend/controllers/staffController.js

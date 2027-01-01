@@ -1,6 +1,6 @@
 /* GVS global theme: loaded after all component styles */
 body, button, input, select, textarea { font-family: 'Poppins', sans-serif !important; }
-.navbar .login-btn, .login-btn { background: #fff !important; color: #1b5e20 !important; border-color: #fff !important; box-shadow: none; }
+.nav-right .login-btn { background: #fff !important; color: #1b5e20 !important; border-color: #fff !important; box-shadow: none; }
 .kalam-apply-glass-btn, .kalam-apply-glass-btn:hover { background: #1b5e20; color: #fff; border-color: #1b5e20; }
 input:focus, select:focus, textarea:focus { outline: 2px solid #15803d; outline-offset: 1px; }
 .nav-right a:not(.login-btn):hover { color: #ffd600; }
@@ -84,4 +84,22 @@ table[data-empty]::after { content: 'Data will be updated soon'; display: block;
   table[data-cards] td { display: flex; justify-content: space-between; gap: 12px; text-align: right; border: 0; }
   table[data-cards] td::before { content: attr(data-label); font-weight: 600; color: #1b5e20; text-align: left; }
   table[data-cards][data-empty] tbody { display: none; }
+}
+
+/* Login buttons: one style everywhere */
+.login-card .login-btn { display: block; width: 100%; min-height: 48px; background: #1b5e20; color: #fff; border: 0; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.login-card .login-btn:hover, .login-card .login-btn:focus-visible { background: #2e7d32; outline: 3px solid #ffd600; }
+.login-card .login-btn:disabled { opacity: .65; cursor: wait; }
+.login-card input { width: 100%; min-height: 46px; }
+/* One back/home header */
+.icon-btn[title="Back"], .icon-btn[title="Home"], button.icon-btn, a.icon-btn { display: none !important; }
+.back-header span { flex: 1; color: #fff; font-weight: 700; }
+.back-header .back-home { border: 1px solid #ffd600; border-radius: 20px; padding: 6px 14px; color: #ffd600; white-space: nowrap; }
+@media (max-width: 768px) {
+  .top-header, .header-top-row, .header-actions, .header-profile { flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .content-area { min-width: 0; padding: 12px; }
+  .content-area * { min-width: 0; max-width: 100%; }
+  .content-area [style*="display: flex"] { flex-wrap: wrap; }
+  .content-area input:not([type=checkbox]):not([type=radio]), .content-area select, .content-area textarea { width: 100%; min-height: 44px; }
+  .content-area input[type=file] { font-size: 13px; }
 }

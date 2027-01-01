@@ -16,6 +16,9 @@ const AdminLogin = () => {
   const [newPassword, setNewPassword] = useState('');
 
   const navigate = useNavigate();
+  React.useEffect(() => {
+    if (localStorage.getItem('userInfo')) navigate('/admin-dashboard', { replace: true });
+  }, [navigate]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -31,7 +34,7 @@ const AdminLogin = () => {
         localStorage.setItem('userInfo', JSON.stringify(data));
         localStorage.setItem('adminSessionStart', Date.now().toString());
         
-        navigate('/admin-dashboard'); 
+        navigate('/admin-dashboard', { replace: true }); 
       } else {
         // If already logged in elsewhere, that error shows up here
         setError(data.message);
@@ -115,7 +118,7 @@ const AdminLogin = () => {
                 <label>Admin Email</label>
                 <input type="email" placeholder="Enter your admin email" value={email} onChange={(e) => setEmail(e.target.value)} required />
               </div>
-              <button type="submit" className="login-btn" style={{backgroundColor: '#d94f00'}} disabled={loading}>
+              <button type="submit" className="login-btn" disabled={loading}>
                 {loading ? 'Sending OTP...' : 'Get OTP'}
               </button>
               <div style={{textAlign: 'center', marginTop: '15px'}}>
@@ -132,7 +135,7 @@ const AdminLogin = () => {
                 <label>New Password</label>
                 <input type="password" placeholder="Enter new password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required minLength="6"/>
               </div>
-              <button type="submit" className="login-btn" style={{backgroundColor: '#2e7d32'}} disabled={loading}>
+              <button type="submit" className="login-btn" disabled={loading}>
                 {loading ? 'Updating...' : 'Save New Password'}
               </button>
               <div style={{textAlign: 'center', marginTop: '15px'}}>

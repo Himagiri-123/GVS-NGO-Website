@@ -117,8 +117,17 @@ const AdminDashboard = () => {
     setLoading(false);
   };
 
+  // Each section is a history entry, so Back returns to the previous section.
+  React.useEffect(() => {
+    const sync = () => setActiveTab(window.location.hash.slice(1) || 'overview');
+    sync();
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => { window.removeEventListener('popstate', sync); window.removeEventListener('hashchange', sync); };
+  }, []);
+
   const handleTabChange = (tabName) => {
-    setActiveTab(tabName);
+    if (tabName !== activeTab) { navigate(`#${tabName}`); setActiveTab(tabName); }
     setIsMenuOpen(false); 
   };
 

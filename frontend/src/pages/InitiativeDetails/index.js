@@ -1,3 +1,4 @@
+import Loader from '../../components/Loader/Loader';
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import GalleryPagination from '../../components/GalleryPagination';
@@ -189,7 +190,7 @@ const InitiativeDetails = () => {
     });
   };
 
-  if (loading) return <div className="loading-screen" style={{textAlign: "center", marginTop: "100px", color: "#1b5e20"}}><h2>Loading Data...</h2></div>;
+  if (loading) return <div className="sd"><Loader />{[1, 2, 3].map((i) => <div className="sd-skeleton" key={i} />)}</div>;
   if (error || !data) return <div className="error-screen" style={{textAlign: "center", marginTop: "100px", color: "red"}}><h2>{error || "Initiative not found"}</h2></div>;
 
   const activeBatchRows = data.tableRows?.filter(r => r.status !== 'inactive') || [];

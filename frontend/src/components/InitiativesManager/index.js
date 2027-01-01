@@ -1,3 +1,4 @@
+import Loader from '../Loader/Loader';
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2'; 
 import './index.css';
@@ -521,7 +522,7 @@ const InitiativesManager = ({ forceCategory = null }) => {
           )}
           
           <div className="form-header">
-            <h2>Editing: {initiativeData?.title || 'Loading...'}</h2>
+            <h2>Editing: {initiativeData?.title || <Loader text="" />}</h2>
             {initiativeData && !defaultCategories.find(c => c.id === initiativeData.slug) && (
                <p style={{background: '#e3f2fd', display: 'inline-block', padding: '5px 10px', borderRadius: '5px', fontSize: '0.9rem'}}>
                  Under Category: <strong>{initiativeData.category?.toUpperCase() || 'OTHERS'}</strong>

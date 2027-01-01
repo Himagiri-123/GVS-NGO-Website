@@ -313,6 +313,7 @@ const AdminDashboard = () => {
               </button>
               <div className="header-title">Admin Control Panel</div>
             </div>
+            <span className="gvs-admin-tag">GVS Admin</span>
           </div>
           
           <div className="header-actions" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '20px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>

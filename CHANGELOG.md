@@ -42,3 +42,12 @@
 ## Sixth update
 - frontend/src: theme.css, components/BackHeader/index.js, pages/AdminLogin/index.js, pages/AdminDashboard/index.js
 - backend/controllers/staffController.js
+
+## Seventh update
+- frontend/src: App.js, theme.css, utils/http.js
+- New: components/StaffDirectory, components/NetworkBanner
+- pages/VvkInstructors, GovtTeachers, Caretakers, InitiativeDetails
+- components/OrgInfoManager, InitiativesManager
+
+## Eighth update
+- frontend/src: App.js, theme.css, utils/tables.js, components/StaffDirectory, DetailModal (new), ScrollToTop (new), StaffManager, ComputerStudentManager, pages/VvkInstructors, AdminLogin, AdminDashboard

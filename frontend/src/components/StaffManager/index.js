@@ -1,3 +1,4 @@
+import DetailModal from '../DetailModal';
 import React, { useState, useEffect } from 'react';
 import NO_PHOTO_PLACEHOLDER from '../../config/noPhotoPlaceholder';
 import Swal from 'sweetalert2'; 
@@ -10,6 +11,8 @@ const StaffManager = () => {
   const [staffList, setStaffList] = useState([]);
   const [tab, setTab] = useState('All');
   const [query, setQuery] = useState('');
+  const [area, setArea] = useState('');
+  const [viewId, setViewId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -351,57 +354,36 @@ const StaffManager = () => {
               {!staffList.some(s => (tab === 'All' || s.category === tab) && `${s.name} ${s.village || ''}`.toLowerCase().includes(query.trim().toLowerCase())) && (
                 <div className="empty-staff">No matching staff found.</div>
               )}
+              <select value={area} onChange={(e) => setArea(e.target.value)} aria-label="Filter by Mandal">
+                <option value="">All Mandals</option>
+                {[...new Set(['Bhamini', 'Kotturu', ...staffList.map(s => s.mandal).filter(Boolean)])].map(x => <option key={x}>{x}</option>)}
+              </select>
               {categories.filter(c => tab === 'All' || c === tab).map(cat => {
-                const catStaff = staffList.filter(s => s.category === cat && `${s.name} ${s.village || ''}`.toLowerCase().includes(query.trim().toLowerCase()));
-                if (catStaff.length === 0) return null;
-
-                const mandals = [...new Set(catStaff.map(s => s.mandal || 'Other Mandals'))];
-
-                return (
-                  <div key={cat} className="admin-category-group">
-                    <h4 className="admin-cat-title"><i className="fas fa-layer-group"></i> {cat}s</h4>
-                    {mandals.map(mandal => {
-                      const mandalStaff = catStaff.filter(s => (s.mandal || 'Other Mandals') === mandal);
-                      const villages = [...new Set(mandalStaff.map(s => s.village || 'Other Villages'))];
-
-                      return (
-                        <div key={mandal} className="admin-mandal-group">
-                          <h5 className="admin-mandal-title"><i className="fas fa-map"></i> {mandal}</h5>
-                          {villages.map(village => {
-                            const villageStaff = mandalStaff.filter(s => (s.village || 'Other Villages') === village);
-                            return (
-                              <div key={village} className="admin-village-group">
-                                <h6 className="admin-village-title"><i className="fas fa-map-marker-alt"></i> {village}</h6>
-                                <div className="staff-cards-grid">
-                                  {villageStaff.map(staff => (
-                                    <div key={staff._id} className={`staff-card ${editingId === staff._id ? 'editing-active' : ''}`}>
-                                      <div className="status-badge" style={{ backgroundColor: staff.status === 'active' ? '#4caf50' : '#f44336', cursor: 'pointer' }} onClick={() => handleToggleStatus(staff._id, staff.status)} title="Click to change status">
-                                        <i className="fas fa-power-off"></i> {staff.status.toUpperCase()}
-                                      </div>
-                                      <div className="action-buttons">
-                                        <button onClick={() => handleEdit(staff)} className="edit-staff-btn"><i className="fas fa-edit"></i></button>
-                                        <button onClick={() => handleDelete(staff._id)} className="delete-staff-btn"><i className="fas fa-trash-alt"></i></button>
-                                      </div>
-                                      <div className="staff-photo">
-                                        <img src={optimizeImage(staff.photoUrl, { width: 240 }) || NO_PHOTO_PLACEHOLDER} alt={staff.name} />
-                                      </div>
-                                      <div className="staff-info">
-                                        <h4>{staff.name}</h4>
-                                        <p className="staff-role">{staff.role === 'computer_teacher' ? 'Computer Faculty' : staff.role}</p>
-                                        <p style={{ color: '#d32f2f', fontWeight: 'bold' }}><i className="fas fa-phone-alt"></i> {staff.phone}</p>
-                                      </div>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      );
-                    })}
+                const rows = staffList.filter(s => s.category === cat && (!area || s.mandal === area) && `${s.name} ${s.village || ''}`.toLowerCase().includes(query.trim().toLowerCase()));
+                return rows.length > 0 && (
+                  <div key={cat} className="sd-village">
+                    <h4>{cat}</h4>
+                    <div className="sd-scroll">
+                      <table className="sd-table">
+                        <thead><tr><th>Name</th><th>Village</th><th>Position</th><th>Details</th></tr></thead>
+                        <tbody>
+                          {rows.map(s => (
+                            <tr key={s._id}><td>{s.name}</td><td>{s.village || '—'}</td><td>{s.role}</td><td><button type="button" onClick={() => setViewId(s._id)}>View More</button></td></tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 );
               })}
+              {staffList.filter(s => s._id === viewId).map(s => (
+                <DetailModal key={s._id} title={s.name} photo={s.photoUrl} onClose={() => setViewId(null)}
+                  rows={[['Category', s.category], ['Position', s.role], ["Father's name", s.fatherName], ['Gender', s.gender], ['Phone', s.phone], ['Email', s.email], ['Mandal', s.mandal], ['Village', s.village], ['Qualification', s.qualification], ['Experience', s.experience], ['Joined', s.joinDate && String(s.joinDate).slice(0, 10)], ['Status', s.status], ['Password', 'Encrypted. Use Edit to set a new one.']]}>
+                  <button type="button" onClick={() => { setViewId(null); handleEdit(s); }}>Edit</button>
+                  <button type="button" onClick={() => handleToggleStatus(s._id, s.status)}>{s.status === 'active' ? 'Deactivate' : 'Activate'}</button>
+                  <button type="button" onClick={() => { setViewId(null); handleDelete(s._id); }}>Delete</button>
+                </DetailModal>
+              ))}
             </div>
           )}
         </div>

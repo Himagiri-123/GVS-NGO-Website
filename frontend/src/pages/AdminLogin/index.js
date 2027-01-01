@@ -103,7 +103,7 @@ const AdminLogin = () => {
               <input type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
             <button type="submit" className="login-btn" disabled={loading}>
-              {loading ? 'Logging in...' : 'Login Securely'}
+              {loading ? 'Logging in...' : 'Login'}
             </button>
             <div style={{textAlign: 'center', marginTop: '15px'}}>
               <span onClick={() => setIsForgot(true)} style={{color: '#d94f00', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem'}}>

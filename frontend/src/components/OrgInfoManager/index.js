@@ -1,3 +1,4 @@
+import Loader from '../Loader/Loader';
 import { confirmDelete } from '../../utils/alert';
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
@@ -178,7 +179,7 @@ const TeamMembersSection = () => {
         </div>
       </form>
 
-      {loading ? <p>Loading...</p> : (
+      {loading ? <Loader /> : (
         <div className="table-responsive" style={{ overflowX: 'auto' }}>
           <table className="custom-table" style={{ width: '100%', minWidth: '700px' }}>
             <thead>
@@ -282,7 +283,7 @@ const ContactInfoSection = () => {
     finally { setSaving(false); }
   };
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loader />;
 
   return (
     <div style={{ background: '#f9f9f9', padding: '20px', borderRadius: '10px', border: '1px solid #e0e0e0' }}>

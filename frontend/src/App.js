@@ -16,6 +16,8 @@ import ExperienceCertificate from './pages/ExperienceCertificate';
 import StaffLogin from './pages/StaffLogin';
 import StaffDashboard from './pages/StaffDashboard';
 import CertificateVerify from './pages/CertificateVerify';
+import ScrollToTop from './components/ScrollToTop';
+import NetworkBanner from './components/NetworkBanner';
 import BackHeader from './components/BackHeader';
 import NotFound from './pages/NotFound';
 
@@ -41,6 +43,8 @@ function App() {
   return (
     <Router>
       <div className="main-content">
+        <ScrollToTop />
+        <NetworkBanner />
         <BackHeader />
         <Routes>
           {/* Public routes (anyone can view) */}

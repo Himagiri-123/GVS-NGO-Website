@@ -18,6 +18,10 @@ window.fetch = async (input, options = {}) => {
   const token = key && read(key)?.token;
   if (token && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${token}`);
 
+  if (!navigator.onLine) {
+    if ((options.method || 'GET').toUpperCase() !== 'GET') showError('You are offline. Your entries are still here; save again once you are back online.');
+    throw new TypeError('Offline');
+  }
   const send = () => nativeFetch(input, { ...options, headers });
   const isRead = !options.method || options.method.toUpperCase() === 'GET';
   let res;

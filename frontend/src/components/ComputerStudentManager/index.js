@@ -6,6 +6,9 @@ import API_URL from '../../config/api';
 
 const ComputerStudentManager = () => {
   const [students, setStudents] = useState([]);
+  const [openBatch, setOpenBatch] = useState(null);
+  const [page, setPage] = useState(0);
+  const [year, setYear] = useState('');
   const [loading, setLoading] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [editId, setEditId] = useState(null);
@@ -116,9 +119,14 @@ const ComputerStudentManager = () => {
     }
   };
 
+  const yearOf = (s) => String(s.joinDate || '').match(/\d{4}/)?.[0] || '—';
+  const batches = [...new Set(students.map(s => s.batchNumber || ''))]
+    .map(name => { const list = students.filter(s => (s.batchNumber || '') === name); return { name, count: list.length, year: yearOf(list[0]) }; })
+    .filter(b => (!year || b.year === year) && b.name.toLowerCase().includes(filterBatch.toLowerCase()));
+
   const filteredStudents = students.filter(s => {
     const matchName = s.name.toLowerCase().includes(filterName.toLowerCase());
-    const matchBatch = filterBatch === '' || s.batchNumber.toLowerCase().includes(filterBatch.toLowerCase());
+    const matchBatch = (filterBatch === '' || (s.batchNumber || '').toLowerCase().includes(filterBatch.toLowerCase())) && (openBatch === null || (s.batchNumber || '') === openBatch);
     return matchName && matchBatch;
   });
 
@@ -199,18 +207,41 @@ const ComputerStudentManager = () => {
         <strong style={{color: '#1565c0'}}><i className="fas fa-filter"></i> Filters:</strong>
         <input 
           type="text" placeholder="Search by Student Name..." 
-          value={filterName} onChange={(e) => setFilterName(e.target.value)}
+          value={filterName} onChange={(e) => { setFilterName(e.target.value); setPage(0); }}
           style={{padding: '8px 12px', border: '1px solid #90caf9', borderRadius: '5px', minWidth: '200px'}}
         />
         <input 
           type="text" placeholder="Filter by Batch (Ex: Batch 14)..." 
-          value={filterBatch} onChange={(e) => setFilterBatch(e.target.value)}
+          value={filterBatch} onChange={(e) => { setFilterBatch(e.target.value); setPage(0); }}
           style={{padding: '8px 12px', border: '1px solid #90caf9', borderRadius: '5px', minWidth: '200px'}}
         />
         <span style={{marginLeft: 'auto', fontWeight: 'bold', color: '#1b5e20'}}>Total: {filteredStudents.length}</span>
       </div>
 
-      {/* Added all 11 fields to the table */}
+      {openBatch === null ? (
+        <div className="sd-scroll">
+          <select value={year} onChange={(e) => setYear(e.target.value)} aria-label="Filter by year">
+            <option value="">All years</option>
+            {[...new Set(students.map(yearOf))].sort().map(y => <option key={y}>{y}</option>)}
+          </select>
+          <table className="sd-table">
+            <thead><tr><th>S.No</th><th>Batch</th><th>Student Count</th><th>Year</th><th>Details</th></tr></thead>
+            <tbody>
+              {batches.map((b, i) => (
+                <tr key={b.name}><td>{i + 1}</td><td>{b.name || 'No batch'}</td><td>{b.count}</td><td>{b.year}</td><td><button type="button" onClick={() => { setOpenBatch(b.name); setPage(0); }}>View More</button></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="sd-pager">
+          <button type="button" onClick={() => setOpenBatch(null)}>All batches</button>
+          <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button>
+          <span>Page {page + 1} of {Math.max(1, Math.ceil(filteredStudents.length / 10))}</span>
+          <button type="button" disabled={(page + 1) * 10 >= filteredStudents.length} onClick={() => setPage(page + 1)}>Next</button>
+        </div>
+      )}
+      {openBatch !== null && (
       <div className="table-responsive" style={{overflowX: 'auto'}}>
         <table className="custom-table" style={{width: '100%', minWidth: '1300px'}}>
           <thead>
@@ -231,9 +262,9 @@ const ComputerStudentManager = () => {
             </tr>
           </thead>
           <tbody>
-            {filteredStudents.length > 0 ? filteredStudents.map((s, i) => (
+            {filteredStudents.length > 0 ? filteredStudents.slice(page * 10, page * 10 + 10).map((s, i) => (
               <tr key={i}>
-                <td style={{fontWeight: 'bold'}}>{i + 1}</td>
+                <td style={{fontWeight: 'bold'}}>{page * 10 + i + 1}</td>
                 <td><strong style={{color: '#d94f00'}}>{s.certificateSerialNo}</strong></td>
                 <td style={{fontWeight: 'bold', whiteSpace: 'nowrap'}}>{s.name}</td>
                 <td style={{whiteSpace: 'nowrap'}}>{s.fatherName}</td>
@@ -260,6 +291,7 @@ const ComputerStudentManager = () => {
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 };

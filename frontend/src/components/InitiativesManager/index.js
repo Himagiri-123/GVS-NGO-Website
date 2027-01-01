@@ -530,7 +530,7 @@ const InitiativesManager = ({ forceCategory = null }) => {
             )}
           </div>
 
-          {loading && <div style={{ padding: '20px', color: '#1b5e20' }}><i className="fas fa-spinner fa-spin"></i> Processing...</div>}
+          {loading && <Loader />}
           {error && <div style={{ padding: '20px', color: 'red', background: '#ffebee', borderRadius: '5px' }}>{error}</div>}
           {successMsg && <div style={{ padding: '20px', color: '#1b5e20', background: '#e8f5e9', borderRadius: '5px', fontWeight: 'bold' }}>{successMsg}</div>}
 

@@ -1,3 +1,4 @@
+import Loader from '../../components/Loader/Loader';
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import './index.css';
@@ -167,7 +168,7 @@ const SuccessStoryManager = () => {
       <div className="data-card">
         <h3><i className="fas fa-list"></i> Uploaded Stories</h3>
         {loading ? (
-          <div style={{textAlign: 'center', padding: '30px'}}><i className="fas fa-spinner fa-spin fa-2x"></i></div>
+          <Loader />
         ) : (
           <div className="table-responsive">
             <table className="admin-data-table">

@@ -789,7 +789,7 @@ const StaffDashboard = () => {
 
         {activeTab === 'skill-dev' && isComputerTeacher && (
           <div className="data-card fade-in" style={{ padding: '0', background: 'transparent', boxShadow: 'none' }}>
-            <SkillDevManager forceCategory="skill-development" />
+            <InitiativesManager forceCategory="skill-development" />
           </div>
         )}
 

@@ -1,3 +1,4 @@
+import Loader from '../../components/Loader/Loader';
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2'; // for alerts
 import './index.css';
@@ -74,7 +75,7 @@ const ApplicationsManager = () => {
         <p>List of all pending applications waiting for batch allocation.</p>
       </div>
 
-      {loading && <div style={{ padding: '20px', color: '#1b5e20' }}><i className="fas fa-spinner fa-spin"></i> Loading Applications...</div>}
+      {loading && <Loader />}
       {error && <div style={{ padding: '20px', color: 'red', background: '#ffebee', borderRadius: '5px' }}>{error}</div>}
 
       {!loading && !error && (

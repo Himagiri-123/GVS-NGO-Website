@@ -51,3 +51,10 @@
 
 ## Eighth update
 - frontend/src: App.js, theme.css, utils/tables.js, components/StaffDirectory, DetailModal (new), ScrollToTop (new), StaffManager, ComputerStudentManager, pages/VvkInstructors, AdminLogin, AdminDashboard
+
+## Ninth update
+- frontend/src: PagedTable (new), StaffDirectory, StaffManager, ComputerStudentManager, Loader, utils/ux.js, theme.css, shared loader in other screens
+- pages/StaffDashboard: fixed undefined SkillDevManager on the skill-dev tab
+
+## Tenth update
+- frontend/src/components/StaffDirectory/index.js, theme.css: desktop grid for staff tables

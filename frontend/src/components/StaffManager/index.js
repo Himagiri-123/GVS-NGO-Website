@@ -1,3 +1,5 @@
+import Loader from '../../components/Loader/Loader';
+import PagedTable from '../PagedTable';
 import DetailModal from '../DetailModal';
 import React, { useState, useEffect } from 'react';
 import NO_PHOTO_PLACEHOLDER from '../../config/noPhotoPlaceholder';
@@ -340,7 +342,7 @@ const StaffManager = () => {
         <div className="staff-list-section">
           <h3>Current Team Members ({staffList.length})</h3>
           {loading && staffList.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '30px', color: '#1b5e20' }}><i className="fas fa-spinner fa-spin fa-2x"></i></div>
+            <Loader />
           ) : staffList.length === 0 ? (
             <div className="empty-staff">No team members added yet.</div>
           ) : (
@@ -363,16 +365,9 @@ const StaffManager = () => {
                 return rows.length > 0 && (
                   <div key={cat} className="sd-village">
                     <h4>{cat}</h4>
-                    <div className="sd-scroll">
-                      <table className="sd-table">
-                        <thead><tr><th>Name</th><th>Village</th><th>Position</th><th>Details</th></tr></thead>
-                        <tbody>
-                          {rows.map(s => (
-                            <tr key={s._id}><td>{s.name}</td><td>{s.village || '—'}</td><td>{s.role}</td><td><button type="button" onClick={() => setViewId(s._id)}>View More</button></td></tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                    <PagedTable key={`${area}-${query}`} heads={['Name', 'Village', 'Position', 'Details']} rows={rows} render={s => (
+                      <tr key={s._id}><td>{s.name}</td><td>{s.village || '—'}</td><td>{s.role}</td><td><button type="button" onClick={() => setViewId(s._id)}>View More</button></td></tr>
+                    )} />
                   </div>
                 );
               })}

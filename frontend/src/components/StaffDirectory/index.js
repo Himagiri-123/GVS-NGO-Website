@@ -1,37 +1,20 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import API_URL from '../../config/api';
 import DetailModal from '../DetailModal';
+import PagedTable from '../PagedTable';
 import Loader from '../Loader/Loader';
 
 const KEY = 'gvsPublicStaff';
 const cached = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-const PER_PAGE = 8;
 
-const Table = ({ name, people, onView }) => {
-  const [page, setPage] = useState(0);
-  const pages = Math.ceil(people.length / PER_PAGE);
-  const current = Math.min(page, pages - 1);
-  return (
-    <section className="sd-village">
-      <h2>{name}</h2>
-      <table className="sd-table">
-        <thead><tr><th>S.No</th><th>Full Name</th><th>Details</th></tr></thead>
-        <tbody>
-          {people.slice(current * PER_PAGE, (current + 1) * PER_PAGE).map((p, i) => (
-            <tr key={p._id}><td>{current * PER_PAGE + i + 1}</td><td>{p.name}</td><td><button type="button" onClick={() => onView(p)}>View More</button></td></tr>
-          ))}
-        </tbody>
-      </table>
-      {pages > 1 && (
-        <div className="sd-pager">
-          <button type="button" disabled={current === 0} onClick={() => setPage(current - 1)}>Previous</button>
-          <span>{current + 1} / {pages}</span>
-          <button type="button" disabled={current === pages - 1} onClick={() => setPage(current + 1)}>Next</button>
-        </div>
-      )}
-    </section>
-  );
-};
+const Table = ({ name, people, onView }) => (
+  <section className="sd-village">
+    <h2>{name}</h2>
+    <PagedTable heads={['S.No', 'Full Name', 'Details']} rows={people} render={(p, no) => (
+      <tr key={p._id}><td>{no}</td><td>{p.name}</td><td><button type="button" onClick={() => onView(p)}>View More</button></td></tr>
+    )} />
+  </section>
+);
 
 const StaffDirectory = ({ title, categories }) => {
   const [staff, setStaff] = useState(cached);
@@ -68,10 +51,12 @@ const StaffDirectory = ({ title, categories }) => {
       <div className="staff-tabs">
         {mandals.map((m) => <button type="button" key={m} className={m === active ? 'on' : ''} onClick={() => setMandal(m)}>{m}</button>)}
       </div>
+      <div className="sd-grid">
       {categories.map((c) => {
         const people = inPage.filter((s) => s.category === c && mandalOf(s) === active);
         return people.length > 0 && <Table key={`${active}-${c}`} name={labels[c]} people={people} onView={setPerson} />;
       })}
+      </div>
       {!loading && !failed && !inPage.length && <p className="sd-notice">Data will be updated soon</p>}
       {person && (
         <DetailModal

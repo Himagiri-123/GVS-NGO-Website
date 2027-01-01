@@ -1,3 +1,4 @@
+import Loader from '../../components/Loader/Loader';
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import './index.css';
@@ -64,7 +65,7 @@ const VolunteerManager = () => {
         <h3 style={{ marginBottom: '20px', color: '#d94f00' }}><i className="fas fa-list"></i> New Requests</h3>
         
         {loading ? (
-          <div style={{textAlign: 'center', padding: '30px'}}><i className="fas fa-spinner fa-spin fa-2x"></i></div>
+          <Loader />
         ) : (
           <div className="table-responsive">
             <table className="admin-data-table">

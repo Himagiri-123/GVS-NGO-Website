@@ -1,4 +1,22 @@
 // Global loading indicator and busy buttons for every API call.
+// Shimmer behind images until they load.
+new MutationObserver(() => document.querySelectorAll('img:not([data-seen])').forEach((img) => {
+  img.dataset.seen = '1';
+  if (img.complete) return;
+  img.classList.add('gvs-img-loading');
+  const done = () => img.classList.remove('gvs-img-loading');
+  img.addEventListener('load', done);
+  img.addEventListener('error', done);
+})).observe(document.documentElement, { childList: true, subtree: true });
+
+// Required fields must not be only spaces.
+document.addEventListener('input', (e) => {
+  const field = e.target;
+  if (field.required && field.setCustomValidity && field.type !== 'file') {
+    field.setCustomValidity(field.value && !field.value.trim() ? 'Please enter a value.' : '');
+  }
+}, true);
+
 let lastButton = null;
 let pending = 0;
 document.addEventListener('click', (e) => { lastButton = e.target.closest?.('button') || null; }, true);

@@ -122,7 +122,7 @@ const ComputerStudentManager = () => {
   const yearOf = (s) => String(s.joinDate || '').match(/\d{4}/)?.[0] || '—';
   const batches = [...new Set(students.map(s => s.batchNumber || ''))]
     .map(name => { const list = students.filter(s => (s.batchNumber || '') === name); return { name, count: list.length, year: yearOf(list[0]) }; })
-    .filter(b => (!year || b.year === year) && b.name.toLowerCase().includes(filterBatch.toLowerCase()));
+    .filter(b => (!year || b.year === year) && b.name.toLowerCase().includes(filterBatch.toLowerCase()) && students.some(s => (s.batchNumber || '') === b.name && (s.name || '').toLowerCase().includes(filterName.toLowerCase())));
 
   const filteredStudents = students.filter(s => {
     const matchName = s.name.toLowerCase().includes(filterName.toLowerCase());
@@ -262,7 +262,7 @@ const ComputerStudentManager = () => {
             </tr>
           </thead>
           <tbody>
-            {filteredStudents.length > 0 ? filteredStudents.slice(page * 10, page * 10 + 10).map((s, i) => (
+            {filteredStudents.length > 0 ? filteredStudents.slice(Math.min(page, Math.max(0, Math.ceil(filteredStudents.length / 10) - 1)) * 10).slice(0, 10).map((s, i) => (
               <tr key={i}>
                 <td style={{fontWeight: 'bold'}}>{page * 10 + i + 1}</td>
                 <td><strong style={{color: '#d94f00'}}>{s.certificateSerialNo}</strong></td>
